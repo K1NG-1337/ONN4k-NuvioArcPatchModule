@@ -1,4 +1,4 @@
-# onn 4K Pro Nuvio DV FEL
+# onn 4K Pro Nuvio Arc DV FEL
 
 **Dolby Vision profile 7 FEL in Nuvio Arc's built-in player on the onn 4K Pro (2nd gen).** This is a Magisk
 module with a Zygisk library. It loads only into `com.nuvio.app` (Play Store), `com.nuvio.tv` (GitHub build) and their debug variants and makes Nuvio's
