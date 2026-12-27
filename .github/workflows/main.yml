@@ -1,6 +1,26 @@
-- name: Build module
+name: Build Magisk Module
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build module
         run: |
           export NDK="${ANDROID_NDK_LATEST_HOME:-${ANDROID_NDK_HOME:-$ANDROID_NDK_ROOT}}"
           echo "Using NDK at: $NDK"
           chmod +x build.sh
           ./build.sh
+
+      - name: Upload Magisk zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuvio-arc-magisk-module
+          path: "**/*.zip"
