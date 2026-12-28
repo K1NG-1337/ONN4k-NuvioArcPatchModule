@@ -1,46 +1,62 @@
-# onn 4K Pro Nuvio Arc DV FEL
+# onn 4K Pro 2026 2nd Generation Nuvio & Nuvio Arc DV FEL
 
-**Dolby Vision profile 7 FEL in Nuvio Arc's built-in player on the onn 4K Pro (2nd gen).** This is a Magisk
-module with a Zygisk library. It loads only into `com.nuvio.app` (Play Store), `com.nuvio.tv` (GitHub build) and their debug variants and makes Nuvio's
-built-in ExoPlayer feed the Dolby Vision enhancement layer to the box, the same way Kodi FEL does, so UHD Blu-ray FEL
-remuxes play with the base layer and enhancement layer composed.
+**Dolby Vision profile 7 FEL in Nuvio and Nuvio Arc's built-in player on the onn 4K Pro (2nd gen).** This is a Magisk
+module with a Zygisk library, forked from [kushmint/ONN4k-NuvioPatchModule](https://github.com/kushmint/ONN4k-NuvioPatchModule)
+to **add support for [Nuvio Arc](https://github.com/ysosrs123/NuvioTV-Fork) (`com.nuvio.tv.test`) while retaining full
+compatibility with official Nuvio**.
 
-No LSPosed is needed, and nothing in Nuvio's APK is changed. Turn the module off or remove it and Nuvio is stock again.
+It loads only into `com.nuvio.app` (Play Store), `com.nuvio.tv` (GitHub build), `com.nuvio.tv.test` (Nuvio Arc), and
+their debug variants, and makes the built-in ExoPlayer feed the Dolby Vision enhancement layer to the box, the same way
+Kodi FEL does, so UHD Blu-ray FEL remuxes play with the base layer and enhancement layer composed.
 
-It is the [Syncler module](https://github.com/kushmint/ONN4k-SynclerPatchModule) retargeted to Nuvio, plus one fix
-Nuvio needs: a **decoder swap** (see [Why the decoder swap](#why-the-decoder-swap)).
+No LSPosed is needed, and nothing in Nuvio or Nuvio Arc's APK is changed. Turn the module off or remove it and the app
+is stock again.
 
-> Personal project, no support. Tested on one box with Nuvio 1.1.1 (Play Store, `com.nuvio.app`).
+It is the [Syncler module](https://github.com/kushmint/ONN4k-SynclerPatchModule) retargeted to Nuvio/Nuvio Arc, plus
+one fix they need: a **decoder swap** (see [Why the decoder swap](#why-the-decoder-swap)).
+
+> [!IMPORTANT]
+> - **Not available in the Onn Updater App:** This fork is maintained separately and is **not** listed in the Onn
+>   Updater App. You must download the zip from [Releases](../../releases) and install it manually.
+> - **Overwrites the original module:** Because this build keeps the original `module.prop` ID (`onn_nuvio_fel`),
+>   installing it manually in Magisk will automatically overwrite and replace the original `ONN4k-NuvioPatchModule`.
+>   You do not need to uninstall the original first or run both side-by-side—this single module covers both official
+>   Nuvio and Nuvio Arc.
+
+> Personal fork, no support. Only being tested on the latest version of Nuvio Arc (`com.nuvio.tv.test`).
 
 ## What you need
 
 | | |
 |---|---|
-| **Box** | onn 4K Pro, 2nd generation (`jarvis2`), rooted with Magisk, **Zygisk on** |
+| **Box** | onn 4K Pro, 2nd generation (`jarvis2`), rooted with Magisk, **Zygisk on** ([Windows root guide](https://github.com/kushmint/onn-4k-pro-2026-unlock-root-windows) / [Linux root guide](https://github.com/kushmint/onn-4k-pro-2026-unlock-root)) |
 | **Kernel module** | `onn_dvfel` from [ONN4k-Dolby-Vision-FEL](https://github.com/kushmint/ONN4k-Dolby-Vision-FEL) (2026.12.01.2 or later) |
-| **App** | Nuvio (Play Store or GitHub build), using its built-in player |
+| **App** | Official Nuvio (Play Store or GitHub build) and/or [Nuvio Arc](https://github.com/ysosrs123/NuvioTV-Fork), using the built-in player |
 
-It can be installed next to the Syncler module (and the other app module): each one loads only into its own app.
+It can be installed next to the Syncler module (and the other app modules): each one loads only into its own app.
 
 ## Install
 
-1. **Root and Zygisk.** The box must be rooted with Magisk. In the Magisk app open Settings, turn on
-   **Zygisk**, and reboot. The Magisk home screen should then show *Zygisk: Yes*.
+1. **Root and Zygisk.** The box must be rooted with Magisk (follow the [Windows](https://github.com/kushmint/onn-4k-pro-2026-unlock-root-windows)
+   or [Linux](https://github.com/kushmint/onn-4k-pro-2026-unlock-root) unlock & root guide if needed). In the Magisk
+   app open Settings, turn on **Zygisk**, and reboot. The Magisk home screen should then show *Zygisk: Yes*.
 2. **Kernel module.** Install `onn_dvfel` from
    [ONN4k-Dolby-Vision-FEL](https://github.com/kushmint/ONN4k-Dolby-Vision-FEL). Without it, FEL files fall back to
    the 8.1 conversion (base layer only).
-3. **This module.** Download `onn-nuvio-fel-<version>.zip` from [Releases](../../releases), then either:
+3. **This module.** Download `onn-nuvio-arc-fel-<version>.zip` from [Releases](../../releases) (not available in the Onn
+   Updater App), then either:
    - **Magisk app:** copy the zip to the box, open Magisk → Modules → *Install from storage*, pick the zip, reboot; or
    - **adb:**
      ```sh
      adb connect <box-ip>:5555        # if you use network adb
-     adb push onn-nuvio-fel-<version>.zip /data/local/tmp/
-     adb shell su -c "magisk --install-module /data/local/tmp/onn-nuvio-fel-<version>.zip"
+     adb push onn-nuvio-arc-fel-<version>.zip /data/local/tmp/
+     adb shell su -c "magisk --install-module /data/local/tmp/onn-nuvio-arc-fel-<version>.zip"
      adb reboot
      ```
-4. **Nuvio.** In Nuvio's player settings set **Dolby Vision Handling** (DV7 handling) to **Off (native)**. The other
-   choices (HDR10 base layer, DV 8.1 via libdovi, strip DV) rewrite or remove the Dolby Vision stream inside Nuvio before
-   it reaches the decoder, so there is no enhancement layer left for the module. Then play a FEL title.
+   *(If you already have the original `ONN4k-NuvioPatchModule` installed, flashing this zip will overwrite it in place.)*
+4. **Nuvio / Nuvio Arc.** In the app's player settings set **Dolby Vision Handling** (DV7 handling) to **Off (native)**.
+   The other choices (HDR10 base layer, DV 8.1 via libdovi, strip DV) rewrite or remove the Dolby Vision stream inside
+   the app before it reaches the decoder, so there is no enhancement layer left for the module. Then play a FEL title.
 
 ### Check it is working
 
@@ -58,13 +74,13 @@ conversion instead. The module logs a few lines per play to logcat only (kept in
 - Off: toggle it in Magisk → Modules, or `adb shell su -c "touch /data/adb/modules/onn_nuvio_fel/disable"`, then reboot.
 - Uninstall: remove it in Magisk → Modules, or `adb shell su -c "touch /data/adb/modules/onn_nuvio_fel/remove"`, then reboot.
 
-Nuvio is stock again after either; nothing in the app is changed.
+Nuvio and Nuvio Arc are stock again after either; nothing in the apps is changed.
 
 ## What it does with each format
 
 | Source | What happens |
 |---|---|
-| **P7 FEL** | Full FEL. The enhancement layer is split out of the stream and decoded by libdvfelplay on its own decoder, then composed with the base layer and the original P7 metadata on the GPU, every frame (the `onn_dvfel` kernel module puts the composed frame on screen). Nuvio's decoder only sees the base layer, labelled 8.1. |
+| **P7 FEL** | Full FEL. The enhancement layer is split out of the stream and decoded by libdvfelplay on its own decoder, then composed with the base layer and the original P7 metadata on the GPU, every frame (the `onn_dvfel` kernel module puts the composed frame on screen). The app's decoder only sees the base layer, labelled 8.1. |
 | **P7 MEL** | Converted to 8.1 (`DVFP_MODE_CONVERT`): MEL carries no useful picture data, so nothing is lost. Kodi FEL does the same. |
 | **P7 FEL, kernel module missing** | Falls back to the 8.1 conversion (base layer only). |
 | **P8.1** | Played on the Dolby Vision HEVC decoder (swapped to it if ExoPlayer picked another one), so the DV core runs. |
@@ -107,30 +123,16 @@ ships in the module. It is read from the module directory before app specializat
 It is 32-bit only, so in a 64-bit process the hook stays off (the arm64 library is a no-op). The onn's apps
 run 32-bit.
 
-## Tested (onn 4K Pro, LLDV output, 24 Hz)
-
-- P7 FEL UHD Blu-ray remux: Nuvio picked the AV1 DV decoder, the module swapped it to `dvhe`, FEL on, EL decoder 1920x1080, `dvfelctl` showed `dv=IPT_TUNNEL fel=1`, output 2160p24 4:2:2 12-bit, kernel `paired=1 dual=1`.
-- P7 MEL: played as 8.1 through the Dolby Vision core (the same as Kodi FEL).
-
-Not tested yet: long plays, Dolby Vision TVs (display-led), P5.
-
 ## Known issues
 
-- With Dolby Vision Handling set to anything but **Off (native)**, Nuvio changes the stream itself and FEL can't work.
-- Only Nuvio's built-in ExoPlayer is covered. External players need their own FEL support (see
+- With Dolby Vision Handling set to anything but **Off (native)**, Nuvio / Nuvio Arc changes the stream itself and FEL can't work.
+- Only the built-in ExoPlayer is covered. External players need their own FEL support (see
   [ONN4k-FEL-Players](https://github.com/kushmint/ONN4k-FEL-Players)).
 
 ## Building from source
 
-Needs Android NDK r28c (`NDK=/path/to/android-ndk-r28c`, default `~/android-ndk/android-ndk-r28c`). Works on
-Linux, macOS and Windows (Git Bash).
-
-```sh
-./build.sh   # -> dist/onn-nuvio-fel-<version>.zip
-```
-
-The version comes from `module/module.prop`. The zip holds `zygisk/armeabi-v7a.so`, `zygisk/arm64-v8a.so`
-(no-op), `libdvfelplay.so` and `module.prop`.
+Fork the repo and run the **Build Magisk Module** workflow under the **Actions** tab. Download the artifact zip and
+extract it once to get the flashable Magisk module `.zip` inside.
 
 ## License
 
