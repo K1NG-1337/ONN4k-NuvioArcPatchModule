@@ -134,6 +134,21 @@ run 32-bit.
 Fork the repo and run the **Build Magisk Module** workflow under the **Actions** tab. Download the artifact zip and
 extract it once to get the flashable Magisk module `.zip` inside.
 
+## Credits
+
+All credit for the original module, Dolby Vision FEL implementation, and onn 4K Pro root tooling goes to
+**[kushmint](https://github.com/kushmint)**:
+
+- [ONN4k-NuvioPatchModule](https://github.com/kushmint/ONN4k-NuvioPatchModule) (original module this fork is based on)
+- [ONN4k-Dolby-Vision-FEL](https://github.com/kushmint/ONN4k-Dolby-Vision-FEL) (`onn_dvfel` kernel module)
+- [ONN4k-FEL-Players](https://github.com/kushmint/ONN4k-FEL-Players) (`libdvfelplay`)
+- [onn-4k-pro-2026-unlock-root-windows](https://github.com/kushmint/onn-4k-pro-2026-unlock-root-windows) & [onn-4k-pro-2026-unlock-root](https://github.com/kushmint/onn-4k-pro-2026-unlock-root) (unlock & root guides)
+
+Additional credits:
+
+- **[ysosrs123](https://github.com/ysosrs123)** for [Nuvio Arc (NuvioTV-Fork)](https://github.com/ysosrs123/NuvioTV-Fork)
+- **John Wu** for Magisk and the Zygisk API (`jni/zygisk.hpp`)
+
 ## License
 
 GPL-2.0-or-later (see [LICENSE](LICENSE)), since it drives libdvfelplay (GPL-2.0-or-later).
