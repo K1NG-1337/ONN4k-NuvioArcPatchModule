@@ -1,6 +1,6 @@
-id=onn_nuvio_fel
-name=onn 4K Pro Nuvio DV FEL
-version=2026.12.15.1
-versionCode=2026121501
+id=onn_nuvio_arc_fel
+name=onn 4K Pro Nuvio Arc DV FEL
+version=2026.12.28.1
+versionCode=2026122801
 author=kushmint
-description=Dolby Vision profile 7 FEL in Nuvio's built-in ExoPlayer (needs Zygisk and the onn_dvfel module). Set Nuvio's Dolby Vision Handling to Off (native).
+description=Dolby Vision profile 7 FEL in Nuvio Arc's built-in ExoPlayer (needs Zygisk and the onn_dvfel module). Set Nuvio Arc's Dolby Vision Handling to Off (native).
