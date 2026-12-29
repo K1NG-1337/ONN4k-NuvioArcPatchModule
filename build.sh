@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# build.sh: Zygisk libs + Magisk zip -> dist/onn-nuvio-fel-<version>.zip
+# build.sh: Zygisk libs + Magisk zip -> dist/onn-nuvio-arc-fel-<version>.zip
 # Needs Android NDK r28c: NDK=/path/to/android-ndk-r28c (Linux, macOS or Windows Git Bash).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -11,7 +11,7 @@ done
 [ -n "$TC" ] || { echo "NDK not found at $NDK (set NDK=...)" >&2; exit 1; }
 CXX=$TC/clang++; [ -x "$CXX" ] || CXX=$TC/clang++.exe
 VER=$(sed -n 's/^version=//p' module/module.prop | tr -d '\r')
-OUT=dist/onn-nuvio-fel-$VER.zip
+OUT=dist/onn-nuvio-arc-fel-$VER.zip
 B=build; rm -rf $B; mkdir -p $B/zip/zygisk dist
 for abi in armeabi-v7a:armv7a-linux-androideabi26 arm64-v8a:aarch64-linux-android26; do
   a=${abi%%:*}; t=${abi#*:}
